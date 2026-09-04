@@ -1134,7 +1134,13 @@ public partial class MailService : BaseDatabaseService, IMailService
 
         cancellationToken.ThrowIfCancellationRequested();
 
-        if (options.CreateThreads)
+        var isDeletedOrJunkView = options.Folders
+            .OfType<MailItemFolder>()
+            .Any(f => f.SpecialFolderType is SpecialFolderType.Deleted or SpecialFolderType.Junk);
+
+        HashSet<Guid> threadExpandedMailIds = [];
+
+        if (options.CreateThreads && !isDeletedOrJunkView)
         {
             var threadIds = mails
                 .Where(mail => !string.IsNullOrWhiteSpace(mail.ThreadId))
@@ -1149,6 +1155,11 @@ public partial class MailService : BaseDatabaseService, IMailService
                     .ToHashSet();
                 var threadMails = await GetMailsByThreadIdsAsync(seedMailIds).ConfigureAwait(false);
                 cancellationToken.ThrowIfCancellationRequested();
+
+                threadExpandedMailIds = (threadMails ?? [])
+                    .Where(mail => mail != null)
+                    .Select(mail => mail.UniqueId)
+                    .ToHashSet();
 
                 mails = mails
                     .Concat(threadMails ?? [])
@@ -1189,6 +1200,14 @@ public partial class MailService : BaseDatabaseService, IMailService
         cancellationToken.ThrowIfCancellationRequested();
         AssignPropertiesFromCaches(mails, folderCache, accountCache, contactCache);
         mails.RemoveAll(mail => mail.AssignedAccount == null || mail.AssignedFolder == null);
+
+        // Drop any Deleted/Junk mail that thread-expansion pulled in (seed mails are untouched).
+        if (threadExpandedMailIds.Count > 0)
+        {
+            mails.RemoveAll(mail =>
+                threadExpandedMailIds.Contains(mail.UniqueId) &&
+                mail.AssignedFolder?.SpecialFolderType is SpecialFolderType.Deleted or SpecialFolderType.Junk);
+        }
 
         var activeFolderIds = options.Folders.Select(folder => folder.Id).ToHashSet();
         mails = mails.GroupBy(MailConversationIdentity.MessageKey)

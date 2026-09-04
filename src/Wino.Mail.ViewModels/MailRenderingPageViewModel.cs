@@ -32,6 +32,7 @@ using Wino.Core.Domain.Models.Reader;
 using Wino.Core.Services;
 using Wino.Mail.ViewModels.Common.Attachments;
 using Wino.Mail.ViewModels.Data;
+using Wino.Mail.ViewModels.Messages;
 using Wino.Mail.ViewModels.Models;
 using IMailService = Wino.Services.Interfaces.IMailService;
 using Wino.Mail.ViewModels.Requests;
@@ -563,6 +564,9 @@ public partial class MailRenderingPageViewModel : MailBaseViewModel,
                 var draftPreparationRequest = new DraftPreparationRequest(initializedMailItemViewModel.MailCopy.AssignedAccount, draftMailCopy, draftBase64MimeMessage, draftOptions.Reason, initializedMailItemViewModel.MailCopy);
 
                 await _requestDelegator.ExecuteAsync(draftPreparationRequest).ConfigureAwait(false);
+
+                Messenger.Send(new ActiveMailItemChangedEvent(new MailItemViewModel(draftMailCopy)));
+
                 await ExecuteUIThread(() =>
                     ComposeRequested?.Invoke(this, new ComposeDraftRequestedEventArgs(draftMailCopy.UniqueId)));
 
