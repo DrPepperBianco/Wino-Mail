@@ -300,10 +300,14 @@
                     <coreControls:EditorTabbedCommandBarControl.PaneCustomContent>
                         <toolkit:TabbedCommandBarItem
                             winuiHelpers:Accessibility.NumbersContainedCommands="True"
+                            x:Name="RightCommandBar"
+                            HorizontalAlignment="Stretch"
                             CommandAlignment="Right"
                             IsDynamicOverflowEnabled="True"
-                            OverflowButtonAlignment="Left">
+                            OverflowButtonAlignment="Left"
+                            OverflowButtonVisibility="Collapsed">
                             <AppBarElementContainer
+                                DynamicOverflowOrder="3"
                                 VerticalContentAlignment="Center"
                                 IsTabStop="False"
                                 Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(ViewModel.AvailableEmailTemplates.Count), Mode=OneWay}">
@@ -370,7 +374,9 @@
                                 MinWidth="40"
                                 AutomationProperties.AutomationId="XBindDomainTranslatorButtonsPopOutModeOneTime"
                                 AutomationProperties.Name="{x:Bind domain:Translator.Buttons_PopOut, Mode=OneTime}"
+                                DynamicOverflowOrder="2"
                                 Click="PopOutButton_Click"
+                                Label="{x:Bind domain:Translator.Buttons_PopOut, Mode=OneTime}"
                                 LabelPosition="Collapsed"
                                 ToolTipService.ToolTip="{x:Bind domain:Translator.Buttons_PopOut}"
                                 Visibility="{x:Bind GetPopOutButtonVisibility(), Mode=OneTime}">
@@ -382,7 +388,9 @@
                                 MinWidth="40"
                                 AutomationProperties.AutomationId="ComposeEditorThemeButton"
                                 AutomationProperties.Name="{x:Bind GetEditorThemeToolTip(ComposeEditor.IsEditorDarkMode), Mode=OneWay}"
+                                DynamicOverflowOrder="1"
                                 Click="ToggleEditorThemeClicked"
+                                Label="{x:Bind GetEditorThemeToolTip(ComposeEditor.IsEditorDarkMode), Mode=OneWay}"
                                 LabelPosition="Collapsed"
                                 ToolTipService.ToolTip="{x:Bind GetEditorThemeToolTip(ComposeEditor.IsEditorDarkMode), Mode=OneWay}">
                                 <AppBarButton.Icon>
