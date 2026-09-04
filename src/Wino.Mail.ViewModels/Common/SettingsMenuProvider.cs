@@ -35,6 +35,7 @@ public partial class SettingsMenuProvider(IMessenger messenger,
     private ShellMenu _shellMenu;
     private object _selectedMenuItem;
     private bool _isPreparedForShellShutdown;
+    private WinoPage? _lastActivePage;
 
     public WinoApplicationMode Mode => WinoApplicationMode.Settings;
 
@@ -88,6 +89,7 @@ public partial class SettingsMenuProvider(IMessenger messenger,
         var settingsActivationContext = activationContext?.Parameter as SettingsPageActivationContext;
         var targetPage = settingsActivationContext?.TargetPage
                          ?? activationContext?.Parameter as WinoPage?
+                         ?? _lastActivePage
                          ?? WinoPage.SettingOptionsPage;
 
         if (targetPage == WinoPage.SignatureAndEncryptionPage && !platformCapabilities.Smime)
@@ -168,7 +170,13 @@ public partial class SettingsMenuProvider(IMessenger messenger,
 
     public override Task KeyboardShortcutHook(KeyboardShortcutTriggerDetails args) => Task.CompletedTask;
 
-    public void Receive(ActiveSettingsPageChanged message) => SetSelectedRootPage(message.RootPage);
+    public void Receive(ActiveSettingsPageChanged message)
+    {
+        if (message.RootPage != WinoPage.SettingOptionsPage)
+            _lastActivePage = message.RootPage;
+
+        SetSelectedRootPage(message.RootPage);
+    }
 
     public void Receive(LanguageChanged message)
         => _ = ExecuteUIThread(RebuildMenuItems);
