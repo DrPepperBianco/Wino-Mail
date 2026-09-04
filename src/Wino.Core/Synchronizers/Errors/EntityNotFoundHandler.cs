@@ -7,6 +7,7 @@ using Wino.Core.Domain.Interfaces;
 using Wino.Core.Domain.Models.Synchronization;
 using Wino.Core.Helpers;
 using Wino.Core.Interfaces;
+using Wino.Core.Requests.Mail;
 using Wino.Services.Interfaces;
 
 namespace Wino.Core.Synchronizers.Errors;
@@ -121,7 +122,28 @@ public class EntityNotFoundHandler : ISynchronizerErrorHandler
             return true;
         }
 
-        // --- Batch requests (can't identify specific item) ---
+        // --- Batch delete requests: clean up each item locally ---
+        if (uiRequest is BatchDeleteRequest batchDelete && error.Account != null)
+        {
+            _logger.Warning("Entity not found (404) for batch delete. Deleting {Count} items locally.", batchDelete.Count);
+
+            foreach (var deleteRequest in batchDelete)
+            {
+                try
+                {
+                    await _mailService.DeleteMailAsync(
+                        error.Account.Id, deleteRequest.Item.Id).ConfigureAwait(false);
+                }
+                catch (Exception ex)
+                {
+                    _logger.Error(ex, "Failed to delete mail {MailId} locally after 404.", deleteRequest.Item.Id);
+                }
+            }
+
+            return true;
+        }
+
+        // --- Other batch requests (can't identify specific item) ---
         // Mark as recoverable. Next sync will clean up stale items.
         _logger.Warning("Entity not found for batch operation. Marking as recoverable.");
         return true;
