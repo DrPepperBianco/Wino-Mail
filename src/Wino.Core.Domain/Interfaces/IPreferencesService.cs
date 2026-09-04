@@ -692,6 +692,12 @@ public interface IPreferencesService : INotifyPropertyChanged
     bool AutoSelectNextItem { get; set; }
 
     /// <summary>
+    /// Setting: Whether clicking a folder in the navigation pane expands/collapses its subfolders.
+    /// When false, only the chevron arrow and double-click toggle expansion.
+    /// </summary>
+    bool ExpandFolderTreeOnClick { get; set; }
+
+    /// <summary>
     /// Setting: Whether the mail list action bar is enabled or not.
     /// </summary>
     bool IsMailListActionBarEnabled { get; set; }

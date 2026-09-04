@@ -145,6 +145,16 @@
         </controls:SettingsCard>
 
         <controls:SettingsCard
+            AutomationProperties.AutomationId="MailPreferencesExpandFolderTreeOnClickCard"
+            Description="{x:Bind domain:Translator.SettingsExpandFolderTreeOnClick_Description}"
+            Header="{x:Bind domain:Translator.SettingsExpandFolderTreeOnClick_Title}">
+            <controls:SettingsCard.HeaderIcon>
+                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xED41;" />
+            </controls:SettingsCard.HeaderIcon>
+            <ToggleSwitch AutomationProperties.AutomationId="MailPreferencesExpandFolderTreeOnClickToggleSwitch" IsOn="{x:Bind ViewModel.PreferencesService.ExpandFolderTreeOnClick, Mode=TwoWay}" />
+        </controls:SettingsCard>
+
+        <controls:SettingsCard
             AutomationProperties.AutomationId="MailPreferencesDeleteProtectionCard"
             Description="{x:Bind domain:Translator.SettingsDeleteProtection_Description}"
             Header="{x:Bind domain:Translator.SettingsDeleteProtection_Title}">

@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
+using Wino.Core.Domain.Enums;
 using Wino.Core.Domain.Interfaces;
 using Wino.Mail.ViewModels.MenuItems.Contracts;
 using WinRT;
@@ -16,9 +19,62 @@ public partial class WinoNavigationViewItem : NavigationViewItem
     [ThreadStatic]
     private static List<WinoNavigationViewItem>? t_newContainers;
 
+    // The user's configured double-click time (Mouse control panel). A double-click on an
+    // already-selected folder would otherwise toggle the subtree twice and flip it right back.
+    [LibraryImport("user32.dll")]
+    private static partial uint GetDoubleClickTime();
+
+    private bool _wasSelectedBeforeClick;
+    private bool _suppressExpandCallback;
+    private long _lastToggleTimestamp;
+    private IPreferencesService? _preferencesService;
+
     public WinoNavigationViewItem()
     {
         WatchForAbandonment(this);
+        PointerPressed += (_, _) => _wasSelectedBeforeClick = IsSelected;
+        RegisterPropertyChangedCallback(IsExpandedProperty, OnIsExpandedChanged);
+    }
+
+    private IPreferencesService PreferencesService
+        => _preferencesService ??= App.Current.Services.GetRequiredService<IPreferencesService>();
+
+    private void OnIsExpandedChanged(DependencyObject sender, DependencyProperty dp)
+    {
+        // Re-entrancy guard: we set IsExpanded from inside this callback below.
+        if (_suppressExpandCallback) return;
+
+        // Only intervene when "expand on click" is disabled.
+        if (PreferencesService.ExpandFolderTreeOnClick) return;
+
+        // Only real, navigable folders should suppress click-to-expand. Pure containers — the
+        // "More" overflow folder, Settings groups/sections, accounts — have no page to open, so
+        // a click on them must expand/collapse normally (otherwise they never open at all).
+        if (DataContext is not IBaseFolderMenuItem folderItem || folderItem.SpecialFolderType == SpecialFolderType.More)
+            return;
+
+        // A plain click on a not-yet-selected folder should only select it, so restore the
+        // folder's own expansion state and don't auto-collapse/expand its subtree.
+        if (!_wasSelectedBeforeClick && IsExpanded != folderItem.IsExpanded)
+        {
+            _suppressExpandCallback = true;
+            IsExpanded = folderItem.IsExpanded;
+            _suppressExpandCallback = false;
+            return;
+        }
+
+        // Clicking an already-selected folder toggles its subtree. Swallow the second toggle
+        // of a rapid double-click so the folder doesn't immediately flip back.
+        var now = Environment.TickCount64;
+        if (now - _lastToggleTimestamp < GetDoubleClickTime())
+        {
+            _suppressExpandCallback = true;
+            IsExpanded = !IsExpanded;
+            _suppressExpandCallback = false;
+            return;
+        }
+
+        _lastToggleTimestamp = now;
     }
 
     /// <summary>

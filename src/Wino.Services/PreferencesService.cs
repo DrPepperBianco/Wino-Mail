@@ -715,6 +715,12 @@ public partial class PreferencesService(IConfigurationService configurationServi
         set => SetPropertyAndSave(nameof(AutoSelectNextItem), value);
     }
 
+    public bool ExpandFolderTreeOnClick
+    {
+        get => _configurationService.Get(nameof(ExpandFolderTreeOnClick), true);
+        set => SaveProperty(propertyName: nameof(ExpandFolderTreeOnClick), value);
+    }
+
     public string DiagnosticId
     {
         get => GetOrCreateDiagnosticId();

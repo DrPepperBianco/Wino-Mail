@@ -4951,6 +4951,8 @@
   "Synchronizer_TasksUnavailable": "The selected task service is not available. Check the account access and task source.",
   "Synchronizer_ExchangeContactPhotoUnsupported": "Contact photos cannot be changed on an Exchange server from Wino yet.",
   "Synchronizer_ExchangeAddressBooksUnsupported": "Exchange accounts synchronize their default Contacts folder; address books cannot be added, renamed or removed from Wino.",
+  "SettingsExpandFolderTreeOnClick_Title": "Expand folders on click",
+  "SettingsExpandFolderTreeOnClick_Description": "Expand or collapse subfolders when clicking a folder. When off, a folder only opens its contents — click the already-selected folder, the arrow, or double-click it to expand or collapse.",
   "Synchronizer_ExchangeTaskStepsUnsupported": "Exchange tasks have no steps. Add the details to the task's notes instead.",
   "Synchronizer_ExchangeDefaultTaskListLocked": "The mailbox's default Tasks folder can't be renamed or deleted on Exchange.",
   "Synchronizer_ExchangeTaskListNameExists": "A task folder with this name already exists in the mailbox.",
