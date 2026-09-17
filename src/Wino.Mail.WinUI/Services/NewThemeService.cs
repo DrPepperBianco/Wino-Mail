@@ -41,6 +41,8 @@ public class NewThemeService : INewThemeService
 {
     public const string CustomThemeFolderName = "CustomThemes";
 
+    private static readonly Guid ClassicThemeId = Guid.Parse("175a4295-8268-49d9-b38d-2670b867da48");
+
     public event EventHandler<ApplicationElementTheme>? ElementThemeChanged;
     public event EventHandler<string>? AccentColorChanged;
     public event EventHandler<WindowBackdropType>? BackdropChanged;
@@ -67,11 +69,18 @@ public class NewThemeService : INewThemeService
     private const string DarkIconFontFamily = "ms-appx:///Assets/WinoIconsColor-Dark.ttf#WinoIconsColorDark";
 
     // The catalog is shared with the other platforms so theme ids, accents and forced themes stay identical.
-    private List<AppThemeBase> preDefinedThemes { get; set; } = WinoThemeCatalog.PredefinedThemes
+    private List<AppThemeBase> preDefinedThemes { get; set; } = WithClassicTheme(WinoThemeCatalog.PredefinedThemes
         .Select(static theme => theme.IsSystemTheme
             ? new SystemAppTheme(theme.Name, theme.Id)
             : (AppThemeBase)new PreDefinedAppTheme(theme.Name, theme.Id, theme.AccentColor, theme.ForcedElementTheme))
-        .ToList();
+        .ToList());
+
+    // Classic is Windows-only (its resources live in the WinUI head), so it stays out of the shared catalog.
+    private static List<AppThemeBase> WithClassicTheme(List<AppThemeBase> themes)
+    {
+        themes.Insert(1, new SystemAppTheme("Classic", ClassicThemeId));
+        return themes;
+    }
 
     public NewThemeService(IConfigurationService configurationService,
                           IUnderlyingThemeService underlyingThemeService,

@@ -18,6 +18,44 @@
     xmlns:winuiControls="using:CommunityToolkit.WinUI.Controls"
     xmlns:winuiHelpers="using:Wino.Mail.WinUI.Helpers">
 
+    <!--
+        Mail item container baseline in ThemeDictionaries (not root) so a runtime
+        theme switch re-resolves them the way colors are. Root-level keys are not
+        refreshed on theme change. Values match the previous WinoListViewStyles.xaml
+        literals exactly, so the Default look stays unchanged; only Classic.xaml
+        (and future themes) override them to a different shape.
+    -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Name="Light">
+            <CornerRadius x:Key="WinoMailItemContainerCornerRadius">4</CornerRadius>
+            <Thickness x:Key="WinoMailItemContainerMargin">0,2</Thickness>
+            <Thickness x:Key="WinoMailItemContainerBorderThickness">0</Thickness>
+            <SolidColorBrush x:Key="WinoMailItemContainerBorderBrush" Color="Transparent" />
+
+            <!--  Mail list "card" frame + reading pane. Baseline = current MailListPage.xaml literals; Classic makes them flush.  -->
+            <Thickness x:Key="MailListCardMargin">6,2</Thickness>
+            <Thickness x:Key="MailListCardPadding">5,5,5,0</Thickness>
+            <CornerRadius x:Key="MailListCardCornerRadius">8</CornerRadius>
+            <Thickness x:Key="MailListCardBorderThickness">1</Thickness>
+            <Thickness x:Key="MailListRootPadding">0,2,0,0</Thickness>
+            <Thickness x:Key="MailRenderingGridMargin">0,3,8,4</Thickness>
+        </ResourceDictionary>
+        <ResourceDictionary x:Name="Dark">
+            <CornerRadius x:Key="WinoMailItemContainerCornerRadius">4</CornerRadius>
+            <Thickness x:Key="WinoMailItemContainerMargin">0,2</Thickness>
+            <Thickness x:Key="WinoMailItemContainerBorderThickness">0</Thickness>
+            <SolidColorBrush x:Key="WinoMailItemContainerBorderBrush" Color="Transparent" />
+
+            <!--  Mail list "card" frame + reading pane. Baseline = current MailListPage.xaml literals; Classic makes them flush.  -->
+            <Thickness x:Key="MailListCardMargin">6,2</Thickness>
+            <Thickness x:Key="MailListCardPadding">5,5,5,0</Thickness>
+            <CornerRadius x:Key="MailListCardCornerRadius">8</CornerRadius>
+            <Thickness x:Key="MailListCardBorderThickness">1</Thickness>
+            <Thickness x:Key="MailListRootPadding">0,2,0,0</Thickness>
+            <Thickness x:Key="MailRenderingGridMargin">0,3,8,4</Thickness>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
     <!--  Removes default styles for content of navigation view  -->
     <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
     <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent" />

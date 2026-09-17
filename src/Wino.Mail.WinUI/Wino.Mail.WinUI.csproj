@@ -122,6 +122,7 @@
     <None Remove="Assets\AppEntries\Calendar.svg" />
     <None Remove="Assets\AppEntries\People.svg" />
     <None Remove="BackgroundImages\Acrylic.jpg" />
+    <None Remove="BackgroundImages\Classic.jpg" />
     <None Remove="BackgroundImages\Clouds.jpg" />
     <None Remove="BackgroundImages\Forest.jpg" />
     <None Remove="BackgroundImages\Garden.jpg" />
@@ -158,6 +159,7 @@
   </ItemGroup>
   <ItemGroup>
     <Page Remove="AppThemes\Acrylic.xaml" />
+    <Page Remove="AppThemes\Classic.xaml" />
     <Page Remove="AppThemes\Clouds.xaml" />
     <Page Remove="AppThemes\Custom.xaml" />
     <Page Remove="AppThemes\Default.xaml" />
@@ -184,6 +186,7 @@
 
   <ItemGroup>
     <Content Include="AppThemes\Acrylic.xaml" />
+    <Content Include="AppThemes\Classic.xaml" />
     <Content Include="AppThemes\Clouds.xaml" />
     <Content Include="AppThemes\Custom.xaml" />
     <Content Include="AppThemes\Default.xaml" />
@@ -220,6 +223,7 @@
     <Content Include="Assets\Wino_Icon_Unread.ico" />
     <Content Include="Assets\WinoLogo.png" />
     <Content Include="BackgroundImages\Acrylic.jpg" />
+    <Content Include="BackgroundImages\Classic.jpg" />
     <Content Include="BackgroundImages\Clouds.jpg" />
     <Content Include="BackgroundImages\Forest.jpg" />
     <Content Include="BackgroundImages\Garden.jpg" />
