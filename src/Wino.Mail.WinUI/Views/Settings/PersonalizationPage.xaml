@@ -702,5 +702,12 @@
             </controls:SettingsCard.HeaderIcon>
             <ToggleSwitch AutomationProperties.AutomationId="PersonalizationHideWinoAccountButtonToggle" IsOn="{x:Bind ViewModel.PreferencesService.IsWinoAccountButtonHidden, Mode=TwoWay}" />
         </controls:SettingsCard>
+
+        <controls:SettingsCard
+            AutomationProperties.AutomationId="PersonalizationNavigationSectionHeadersCard"
+            Description="{x:Bind domain:Translator.SettingsNavigationSectionHeaders_Description, Mode=OneTime}"
+            Header="{x:Bind domain:Translator.SettingsNavigationSectionHeaders_Title, Mode=OneTime}">
+            <ToggleSwitch AutomationProperties.AutomationId="PersonalizationNavigationSectionHeadersToggle" IsOn="{x:Bind ViewModel.PreferencesService.IsNavigationSectionHeadersEnabled, Mode=TwoWay}" />
+        </controls:SettingsCard>
     </StackPanel>
 </viewsAbstract:PersonalizationPageAbstract>

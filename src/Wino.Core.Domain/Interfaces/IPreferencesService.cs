@@ -790,6 +790,12 @@ public interface IPreferencesService : INotifyPropertyChanged
     /// </summary>
     bool IsWinoAccountButtonHidden { get; set; }
 
+    /// <summary>
+    /// Setting: Whether the navigation pane groups accounts and folders under "Accounts"/"Folders"
+    /// section headers instead of a separator line. Theme-independent; default off.
+    /// </summary>
+    bool IsNavigationSectionHeadersEnabled { get; set; }
+
     #endregion
 
     #region Calendar

@@ -1473,6 +1473,12 @@ public partial class PreferencesService(IConfigurationService configurationServi
         set => SetPropertyAndSave(nameof(IsWinoAccountButtonHidden), value);
     }
 
+    public bool IsNavigationSectionHeadersEnabled
+    {
+        get => _configurationService.Get(nameof(IsNavigationSectionHeadersEnabled), false);
+        set => SetPropertyAndSave(nameof(IsNavigationSectionHeadersEnabled), value);
+    }
+
     public string AiDefaultTranslationLanguageCode
     {
         get => _configurationService.Get(nameof(AiDefaultTranslationLanguageCode), "en-US");

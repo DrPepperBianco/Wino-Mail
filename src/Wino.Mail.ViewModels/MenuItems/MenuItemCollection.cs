@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using Wino.Core.Domain;
 using Wino.Core.Domain.Collections;
 using Wino.Core.Domain.Enums;
 using Wino.Core.Domain.Interfaces;
@@ -253,7 +254,10 @@ public class MenuItemCollection : ObservableRangeCollection<IMenuItem>
     /// The folders are a rebuilt list of the folders already shown, for example after a folder was created or renamed.
     /// Folders that were expanded, including the virtual More and Categories folders, stay expanded.
     /// </param>
-    public void ReplaceFolders(IEnumerable<IMenuItem> folders, bool keepExpansion = false)
+    /// <param name="showSectionHeaders">
+    /// Groups the pane under "Accounts" and "Folders" captions instead of the separator line, like Windows Mail.
+    /// </param>
+    public void ReplaceFolders(IEnumerable<IMenuItem> folders, bool keepExpansion = false, bool showSectionHeaders = false)
     {
         var newFolders = folders.ToList();
 
@@ -265,7 +269,20 @@ public class MenuItemCollection : ObservableRangeCollection<IMenuItem>
         }
 
         ClearFolderAreaMenuItems();
-        Add(new SeperatorItem());
+
+        // Section headers and the separator both live in the folder area, so ClearFolderAreaMenuItems
+        // above wipes any previous ones on every reload - no duplicates accumulate.
+        if (showSectionHeaders)
+        {
+            var firstAccount = this.FirstOrDefault(item => _preservingTypesForFolderArea.Contains(item.GetType()) && item is not NewMailMenuItem);
+            if (firstAccount != null)
+                Insert(IndexOf(firstAccount), new ShellSectionHeaderMenuItem(Translator.NavigationSection_Accounts));
+
+            Add(new ShellSectionHeaderMenuItem(Translator.NavigationSection_Folders));
+        }
+        else
+            Add(new SeperatorItem());
+
         AddRange(newFolders);
     }
 

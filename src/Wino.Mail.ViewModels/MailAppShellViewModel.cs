@@ -1394,7 +1394,7 @@ public partial class MailAppShellViewModel : MailBaseViewModel,
             SetLoadedAccount(clickedBaseAccountMenuItem);
         }).ConfigureAwait(false);
 
-        await ExecuteUIThread(() => MenuItems.ReplaceFolders(folders)).ConfigureAwait(false);
+        await ExecuteUIThread(() => MenuItems.ReplaceFolders(folders, showSectionHeaders: PreferencesService.IsNavigationSectionHeadersEnabled)).ConfigureAwait(false);
         await RefreshSnoozedMenuItemAsync().ConfigureAwait(false);
 
         await UpdateUnreadItemCountAsync().ConfigureAwait(false);
@@ -2285,7 +2285,7 @@ public partial class MailAppShellViewModel : MailBaseViewModel,
             .BuildAsync(_folderService, loadedAccountMenuItem, virtualFolders: virtualFolders)
             .ConfigureAwait(false);
 
-        await ExecuteUIThread(() => MenuItems.ReplaceFolders(folders, keepExpansion: latestSelectedAccountMenuItem == loadedAccountMenuItem)).ConfigureAwait(false);
+        await ExecuteUIThread(() => MenuItems.ReplaceFolders(folders, keepExpansion: latestSelectedAccountMenuItem == loadedAccountMenuItem, showSectionHeaders: PreferencesService.IsNavigationSectionHeadersEnabled)).ConfigureAwait(false);
         await RefreshSnoozedMenuItemAsync().ConfigureAwait(false);
         await UpdateUnreadItemCountAsync().ConfigureAwait(false);
 
@@ -2441,6 +2441,13 @@ public partial class MailAppShellViewModel : MailBaseViewModel,
 
     public async void Receive(PreferenceChangedMessage message)
     {
+        // Rebuild the navigation menu so the accounts/folders grouping (headers vs separator) is re-evaluated.
+        if (message.PropertyName == nameof(IPreferencesService.IsNavigationSectionHeadersEnabled))
+        {
+            Messenger.Send(new AccountsMenuRefreshRequested(false));
+            return;
+        }
+
         if (message.PropertyName != nameof(IPreferencesService.MailFolderNavigationStyle) || MenuItems == null)
             return;
 
