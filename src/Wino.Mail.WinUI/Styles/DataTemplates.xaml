@@ -39,6 +39,16 @@
             <Thickness x:Key="MailListCardBorderThickness">1</Thickness>
             <Thickness x:Key="MailListRootPadding">0,2,0,0</Thickness>
             <Thickness x:Key="MailRenderingGridMargin">0,3,8,4</Thickness>
+
+            <!--  Mail list group header + item group padding; Classic makes headers flat and full-width.  -->
+            <Thickness x:Key="MailListGroupPadding">4,0,4,4</Thickness>
+            <CornerRadius x:Key="MailListHeaderCornerRadius">6</CornerRadius>
+            <Thickness x:Key="MailListHeaderMargin">0,0,0,6</Thickness>
+
+            <!--  Separator color for the mail list card border + shell top hairline; Classic unifies + shows them.  -->
+            <StaticResource x:Key="MailListCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <x:Double x:Key="ShellContentTopSeparatorHeight">0</x:Double>
+            <SolidColorBrush x:Key="ShellContentTopSeparatorBrush" Color="Transparent" />
         </ResourceDictionary>
         <ResourceDictionary x:Name="Dark">
             <CornerRadius x:Key="WinoMailItemContainerCornerRadius">4</CornerRadius>
@@ -53,6 +63,16 @@
             <Thickness x:Key="MailListCardBorderThickness">1</Thickness>
             <Thickness x:Key="MailListRootPadding">0,2,0,0</Thickness>
             <Thickness x:Key="MailRenderingGridMargin">0,3,8,4</Thickness>
+
+            <!--  Mail list group header + item group padding; Classic makes headers flat and full-width.  -->
+            <Thickness x:Key="MailListGroupPadding">4,0,4,4</Thickness>
+            <CornerRadius x:Key="MailListHeaderCornerRadius">6</CornerRadius>
+            <Thickness x:Key="MailListHeaderMargin">0,0,0,6</Thickness>
+
+            <!--  Separator color for the mail list card border + shell top hairline; Classic unifies + shows them.  -->
+            <StaticResource x:Key="MailListCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <x:Double x:Key="ShellContentTopSeparatorHeight">0</x:Double>
+            <SolidColorBrush x:Key="ShellContentTopSeparatorBrush" Color="Transparent" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 

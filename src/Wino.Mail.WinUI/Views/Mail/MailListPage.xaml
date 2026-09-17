@@ -729,7 +729,7 @@
                     AllowFocusOnInteraction="False"
                     AutomationProperties.Name="{x:Bind winuiHelpers:XamlHelpers.GetMailGroupDateString(Key)}"
                     Background="{ThemeResource MailListHeaderBackgroundColor}"
-                    CornerRadius="6">
+                    CornerRadius="{ThemeResource MailListHeaderCornerRadius}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
@@ -815,7 +815,7 @@
             Padding="{ThemeResource MailListCardPadding}"
             HorizontalAlignment="Stretch"
             Background="{ThemeResource WinoContentZoneBackgroud}"
-            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderBrush="{ThemeResource MailListCardBorderBrush}"
             BorderThickness="{ThemeResource MailListCardBorderThickness}"
             CornerRadius="{ThemeResource MailListCardCornerRadius}"
             Translation="0,0,20">
@@ -1301,7 +1301,7 @@
                                 SelectionSnapshotChanged="MailListViewSelectionSnapshotChanged">
                                 <listview:ThreadedMailListView.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <ItemsStackPanel AreStickyGroupHeadersEnabled="True" GroupPadding="4,0,4,4" />
+                                        <ItemsStackPanel AreStickyGroupHeadersEnabled="True" GroupPadding="{ThemeResource MailListGroupPadding}" />
                                     </ItemsPanelTemplate>
                                 </listview:ThreadedMailListView.ItemsPanel>
                                 <listview:ThreadedMailListView.ItemContainerTransitions>

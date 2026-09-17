@@ -42,6 +42,9 @@
             <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#E0F3F3F3" />
             <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#33000000" />
             <SolidColorBrush x:Key="WinoMailItemContainerBorderBrush" Color="#33000000" />
+            <SolidColorBrush x:Key="MailListCardBorderBrush" Color="#33000000" />
+            <x:Double x:Key="ShellContentTopSeparatorHeight">1</x:Double>
+            <SolidColorBrush x:Key="ShellContentTopSeparatorBrush" Color="#33000000" />
             <!--  Mail item: square corners, no gaps, thin separator line at the bottom  -->
             <CornerRadius x:Key="WinoMailItemContainerCornerRadius">0</CornerRadius>
             <Thickness x:Key="WinoMailItemContainerMargin">0</Thickness>
@@ -54,6 +57,11 @@
             <Thickness x:Key="MailListCardBorderThickness">0,0,1,0</Thickness>
             <Thickness x:Key="MailListRootPadding">0</Thickness>
             <Thickness x:Key="MailRenderingGridMargin">0</Thickness>
+
+            <!--  Group headers flat + full width (no rounded corners, no bottom gap, no side inset)  -->
+            <Thickness x:Key="MailListGroupPadding">0</Thickness>
+            <CornerRadius x:Key="MailListHeaderCornerRadius">0</CornerRadius>
+            <Thickness x:Key="MailListHeaderMargin">0</Thickness>
         </ResourceDictionary>
 
         <ResourceDictionary x:Name="Dark">
@@ -71,6 +79,9 @@
             <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#E0101010" />
             <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#FF000000" />
             <SolidColorBrush x:Key="WinoMailItemContainerBorderBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="MailListCardBorderBrush" Color="#FF000000" />
+            <x:Double x:Key="ShellContentTopSeparatorHeight">1</x:Double>
+            <SolidColorBrush x:Key="ShellContentTopSeparatorBrush" Color="#FF000000" />
             <!--  Mail item: square corners, no gaps, thin separator line at the bottom  -->
             <CornerRadius x:Key="WinoMailItemContainerCornerRadius">0</CornerRadius>
             <Thickness x:Key="WinoMailItemContainerMargin">0</Thickness>
@@ -83,6 +94,11 @@
             <Thickness x:Key="MailListCardBorderThickness">0,0,1,0</Thickness>
             <Thickness x:Key="MailListRootPadding">0</Thickness>
             <Thickness x:Key="MailRenderingGridMargin">0</Thickness>
+
+            <!--  Group headers flat + full width (no rounded corners, no bottom gap, no side inset)  -->
+            <Thickness x:Key="MailListGroupPadding">0</Thickness>
+            <CornerRadius x:Key="MailListHeaderCornerRadius">0</CornerRadius>
+            <Thickness x:Key="MailListHeaderMargin">0</Thickness>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>
