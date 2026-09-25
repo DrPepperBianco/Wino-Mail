@@ -57,6 +57,8 @@
             <Thickness x:Key="ReadingPaneBodyMargin">0,6,0,0</Thickness>
             <CornerRadius x:Key="ReadingPaneBodyCornerRadius">8</CornerRadius>
             <Thickness x:Key="ReadingPaneBodyBorderThickness">1</Thickness>
+            <x:Double x:Key="ReadingPaneHeaderBackgroundOpacity">1</x:Double>
+            <SolidColorBrush x:Key="ReadingPaneHeaderBlurBrush" Color="Transparent" />
         </ResourceDictionary>
         <ResourceDictionary x:Name="Dark">
             <CornerRadius x:Key="WinoMailItemContainerCornerRadius">4</CornerRadius>
@@ -89,6 +91,8 @@
             <Thickness x:Key="ReadingPaneBodyMargin">0,6,0,0</Thickness>
             <CornerRadius x:Key="ReadingPaneBodyCornerRadius">8</CornerRadius>
             <Thickness x:Key="ReadingPaneBodyBorderThickness">1</Thickness>
+            <x:Double x:Key="ReadingPaneHeaderBackgroundOpacity">1</x:Double>
+            <SolidColorBrush x:Key="ReadingPaneHeaderBlurBrush" Color="Transparent" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
