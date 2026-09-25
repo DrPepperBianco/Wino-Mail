@@ -49,6 +49,11 @@
             <StaticResource x:Key="MailListCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
             <x:Double x:Key="ShellContentTopSeparatorHeight">0</x:Double>
             <SolidColorBrush x:Key="ShellContentTopSeparatorBrush" Color="Transparent" />
+
+            <!--  Reading pane "card" (MailRenderingPage). Baseline = current literals; Classic makes it flush.  -->
+            <Thickness x:Key="ReadingPaneCardBorderThickness">1</Thickness>
+            <CornerRadius x:Key="ReadingPaneCardCornerRadius">8</CornerRadius>
+            <Thickness x:Key="ReadingPaneFrameMargin">0,2,0,0</Thickness>
         </ResourceDictionary>
         <ResourceDictionary x:Name="Dark">
             <CornerRadius x:Key="WinoMailItemContainerCornerRadius">4</CornerRadius>
@@ -73,6 +78,11 @@
             <StaticResource x:Key="MailListCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
             <x:Double x:Key="ShellContentTopSeparatorHeight">0</x:Double>
             <SolidColorBrush x:Key="ShellContentTopSeparatorBrush" Color="Transparent" />
+
+            <!--  Reading pane "card" (MailRenderingPage). Baseline = current literals; Classic makes it flush.  -->
+            <Thickness x:Key="ReadingPaneCardBorderThickness">1</Thickness>
+            <CornerRadius x:Key="ReadingPaneCardCornerRadius">8</CornerRadius>
+            <Thickness x:Key="ReadingPaneFrameMargin">0,2,0,0</Thickness>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 

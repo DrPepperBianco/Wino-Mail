@@ -208,7 +208,7 @@
     </Page.Resources>
 
     <!--  Attachments and the message body  -->
-    <Grid x:Name="RendererGridFrame" Margin="0,2,0,0">
+    <Grid x:Name="RendererGridFrame" Margin="{ThemeResource ReadingPaneFrameMargin}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -230,8 +230,8 @@
             x:Name="ReaderHeaderCard"
             Background="{ThemeResource ReadingPaneBackgroundColorBrush}"
             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-            BorderThickness="1"
-            CornerRadius="{StaticResource ReaderCardCornerRadius}"
+            BorderThickness="{ThemeResource ReadingPaneCardBorderThickness}"
+            CornerRadius="{ThemeResource ReadingPaneCardCornerRadius}"
             Translation="0,0,20">
             <Border.Shadow>
                 <ThemeShadow />
