@@ -36,11 +36,29 @@
 
             <SolidColorBrush x:Key="AppBarBackgroundColor" Color="#E0F3F3F3" />
             <SolidColorBrush x:Key="WelcomeOverlayBrush">#D9FFFFFF</SolidColorBrush>
+            <!--  Reading pane header blur. XAML fallback; NewThemeService swaps in a weaker CustomBackdropBrush.  -->
+            <AcrylicBrush
+                x:Key="ReadingPaneHeaderBlurBrush"
+                FallbackColor="#F3F3F3"
+                TintColor="#F3F3F3"
+                TintLuminosityOpacity="0.5"
+                TintOpacity="0.4" />
             <SolidColorBrush x:Key="WinoContentZoneBackgroud" Color="White" />
             <SolidColorBrush x:Key="ReadingPaneBackgroundColorBrush" Color="White" />
             <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
-            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#E0F3F3F3" />
-            <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#E0F3F3F3" />
+            <!--  Folder pane blur (Windows Mail look). XAML fallback; NewThemeService swaps in a weaker CustomBackdropBrush.  -->
+            <AcrylicBrush
+                x:Key="NavigationViewExpandedPaneBackground"
+                FallbackColor="#F3F3F3"
+                TintColor="#F3F3F3"
+                TintLuminosityOpacity="0.5"
+                TintOpacity="0.4" />
+            <AcrylicBrush
+                x:Key="NavigationViewDefaultPaneBackground"
+                FallbackColor="#F3F3F3"
+                TintColor="#F3F3F3"
+                TintLuminosityOpacity="0.5"
+                TintOpacity="0.4" />
             <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#33000000" />
             <SolidColorBrush x:Key="WinoMailItemContainerBorderBrush" Color="#33000000" />
             <SolidColorBrush x:Key="MailListCardBorderBrush" Color="#33000000" />
@@ -54,6 +72,8 @@
             <Thickness x:Key="ReadingPaneBodyMargin">0</Thickness>
             <CornerRadius x:Key="ReadingPaneBodyCornerRadius">0</CornerRadius>
             <Thickness x:Key="ReadingPaneBodyBorderThickness">0</Thickness>
+            <!--  Header: solid background off, the acrylic blur layer shows through  -->
+            <x:Double x:Key="ReadingPaneHeaderBackgroundOpacity">0</x:Double>
             <!--  Mail item: square corners, no gaps, thin separator line at the bottom  -->
             <CornerRadius x:Key="WinoMailItemContainerCornerRadius">0</CornerRadius>
             <Thickness x:Key="WinoMailItemContainerMargin">0</Thickness>
@@ -82,11 +102,29 @@
 
             <SolidColorBrush x:Key="AppBarBackgroundColor" Color="#E0101010" />
             <SolidColorBrush x:Key="WelcomeOverlayBrush">#E61F1F1F</SolidColorBrush>
+            <!--  Reading pane header blur. XAML fallback; NewThemeService swaps in a weaker CustomBackdropBrush.  -->
+            <AcrylicBrush
+                x:Key="ReadingPaneHeaderBlurBrush"
+                FallbackColor="#101010"
+                TintColor="#101010"
+                TintLuminosityOpacity="0.4"
+                TintOpacity="0.4" />
             <SolidColorBrush x:Key="WinoContentZoneBackgroud" Color="#262626" />
             <SolidColorBrush x:Key="ReadingPaneBackgroundColorBrush" Color="#181a1b" />
             <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
-            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#E0101010" />
-            <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#E0101010" />
+            <!--  Folder pane blur (Windows Mail look). XAML fallback; NewThemeService swaps in a weaker CustomBackdropBrush.  -->
+            <AcrylicBrush
+                x:Key="NavigationViewExpandedPaneBackground"
+                FallbackColor="#101010"
+                TintColor="#101010"
+                TintLuminosityOpacity="0.4"
+                TintOpacity="0.4" />
+            <AcrylicBrush
+                x:Key="NavigationViewDefaultPaneBackground"
+                FallbackColor="#101010"
+                TintColor="#101010"
+                TintLuminosityOpacity="0.4"
+                TintOpacity="0.4" />
             <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#FF000000" />
             <SolidColorBrush x:Key="WinoMailItemContainerBorderBrush" Color="#FF000000" />
             <SolidColorBrush x:Key="MailListCardBorderBrush" Color="#FF000000" />
@@ -100,6 +138,8 @@
             <Thickness x:Key="ReadingPaneBodyMargin">0</Thickness>
             <CornerRadius x:Key="ReadingPaneBodyCornerRadius">0</CornerRadius>
             <Thickness x:Key="ReadingPaneBodyBorderThickness">0</Thickness>
+            <!--  Header: solid background off, the acrylic blur layer shows through  -->
+            <x:Double x:Key="ReadingPaneHeaderBackgroundOpacity">0</x:Double>
             <!--  Mail item: square corners, no gaps, thin separator line at the bottom  -->
             <CornerRadius x:Key="WinoMailItemContainerCornerRadius">0</CornerRadius>
             <Thickness x:Key="WinoMailItemContainerMargin">0</Thickness>

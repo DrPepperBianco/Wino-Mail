@@ -804,6 +804,9 @@ public class NewThemeService : INewThemeService
                     // Add the new theme before removing the old one, so there is never a moment
                     // when no theme dictionary is merged while another window parses a page.
                     EnsureHighContrastFallbacks(resourceDictionary);
+                    if (applyingTheme.ThemeName == "Classic")
+                        ApplyClassicBackdropBrushes(resourceDictionary);
+
                     _applicationResourceManager.AddResource(resourceDictionary);
                     _applicationResourceManager.RemoveResource(existingThemeDictionary);
 
@@ -844,6 +847,58 @@ public class NewThemeService : INewThemeService
 
             if (throwOnError)
                 throw;
+        }
+    }
+
+    /// <summary>
+    /// Replaces the Classic AcrylicBrush keys (fixed 30px blur) with a weaker,
+    /// configurable blur. The AcrylicBrush in Classic.xaml stays as XAML fallback.
+    /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(ResourceDictionary))]
+    private static void ApplyClassicBackdropBrushes(ResourceDictionary resourceDictionary)
+    {
+        // Folder pane uses the Windows Mail transparency. The reading pane header is denser
+        // and lighter than the (unblurred, near-black) title bar, so it stands out by brightness.
+        var lightPane = (Tint: Color.FromArgb(255, 255, 255, 255), Opacity: 0.58);
+        var lightHeader = (Tint: Color.FromArgb(255, 255, 255, 255), Opacity: 0.75);
+        var darkPane = (Tint: Color.FromArgb(255, 0x10, 0x10, 0x10), Opacity: 0.74);
+        var darkHeader = (Tint: Color.FromArgb(255, 0x22, 0x24, 0x26), Opacity: 0.85);
+
+        (string Key, (Color Tint, double Opacity) Light, (Color Tint, double Opacity) Dark)[] backdropKeys =
+        [
+            ("NavigationViewExpandedPaneBackground", lightPane, darkPane),
+            ("NavigationViewDefaultPaneBackground", lightPane, darkPane),
+            ("ReadingPaneHeaderBlurBrush", lightHeader, darkHeader),
+        ];
+
+        if (resourceDictionary.ThemeDictionaries.TryGetValue("Light", out var lightObj)
+            && lightObj is ResourceDictionary light)
+        {
+            foreach (var (key, lightTint, _) in backdropKeys)
+            {
+                light[key] = new CustomBackdropBrush
+                {
+                    BlurAmount = 5f,
+                    TintColor = lightTint.Tint,
+                    TintOpacity = lightTint.Opacity,
+                    FallbackColor = Color.FromArgb(0xE0, 0xF3, 0xF3, 0xF3),
+                };
+            }
+        }
+
+        if (resourceDictionary.ThemeDictionaries.TryGetValue("Dark", out var darkObj)
+            && darkObj is ResourceDictionary dark)
+        {
+            foreach (var (key, _, darkTint) in backdropKeys)
+            {
+                dark[key] = new CustomBackdropBrush
+                {
+                    BlurAmount = 5f,
+                    TintColor = darkTint.Tint,
+                    TintOpacity = darkTint.Opacity,
+                    FallbackColor = Color.FromArgb(0xE0, 0x10, 0x10, 0x10),
+                };
+            }
         }
     }
 
