@@ -2,7 +2,7 @@
 
     <x:String x:Key="ThemeName">Classic</x:String>
 
-    <!--  TEST-Wallpaper: vor Release entfernen und durch Wallpaper-Picker ersetzen (Lizenz).  -->
+    <!--  Placeholder wallpaper (a copy of Wino's own Coastline.jpg). A local build may replace Classic.jpg with its own picture.  -->
     <x:String x:Key="ThemeBackgroundImage">ms-appx:///BackgroundImages/Classic.jpg</x:String>
     <x:String x:Key="PreviewImage">ms-appx:///BackgroundImages/Classic.jpg</x:String>
     <ImageBrush
