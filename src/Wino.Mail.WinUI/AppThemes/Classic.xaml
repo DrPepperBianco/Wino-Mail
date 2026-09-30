@@ -39,6 +39,12 @@
             <!--  Pop-out windows: flush content, title bar strip like the main window  -->
             <Thickness x:Key="PopoutContentPadding">0,32,0,0</Thickness>
             <SolidColorBrush x:Key="PopoutTitleBarBackground" Color="#E0F3F3F3" />
+            <!--  List item states (all lists): hover and selection distinct, like Windows 10 Mail  -->
+            <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#E5E5E5" />
+            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#CCCCCC" />
+            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#C4C4C4" />
+            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#DADADA" />
+            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#BCBCBC" />
             <SolidColorBrush x:Key="WelcomeOverlayBrush">#D9FFFFFF</SolidColorBrush>
             <!--  Reading pane header blur. XAML fallback; NewThemeService swaps in a weaker CustomBackdropBrush.  -->
             <AcrylicBrush
@@ -110,6 +116,12 @@
             <!--  Pop-out windows: flush content, title bar strip like the main window  -->
             <Thickness x:Key="PopoutContentPadding">0,32,0,0</Thickness>
             <SolidColorBrush x:Key="PopoutTitleBarBackground" Color="#E0101010" />
+            <!--  List item states (all lists): hover and selection distinct, like Windows 10 Mail  -->
+            <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#363636" />
+            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#444444" />
+            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#4A4A4A" />
+            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#3C3C3C" />
+            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#505050" />
             <SolidColorBrush x:Key="WelcomeOverlayBrush">#E61F1F1F</SolidColorBrush>
             <!--  Reading pane header blur. XAML fallback; NewThemeService swaps in a weaker CustomBackdropBrush.  -->
             <AcrylicBrush
