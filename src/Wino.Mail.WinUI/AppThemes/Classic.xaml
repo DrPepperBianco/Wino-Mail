@@ -36,6 +36,9 @@
             <SolidColorBrush x:Key="CalendarSelectedHourBackgroundBrush">#4D0078D4</SolidColorBrush>
 
             <SolidColorBrush x:Key="AppBarBackgroundColor" Color="#E0F3F3F3" />
+            <!--  Pop-out windows: flush content, title bar strip like the main window  -->
+            <Thickness x:Key="PopoutContentPadding">0,32,0,0</Thickness>
+            <SolidColorBrush x:Key="PopoutTitleBarBackground" Color="#E0F3F3F3" />
             <SolidColorBrush x:Key="WelcomeOverlayBrush">#D9FFFFFF</SolidColorBrush>
             <!--  Reading pane header blur. XAML fallback; NewThemeService swaps in a weaker CustomBackdropBrush.  -->
             <AcrylicBrush
@@ -104,6 +107,9 @@
             <SolidColorBrush x:Key="CalendarSelectedHourBackgroundBrush">#660078D4</SolidColorBrush>
 
             <SolidColorBrush x:Key="AppBarBackgroundColor" Color="#E0101010" />
+            <!--  Pop-out windows: flush content, title bar strip like the main window  -->
+            <Thickness x:Key="PopoutContentPadding">0,32,0,0</Thickness>
+            <SolidColorBrush x:Key="PopoutTitleBarBackground" Color="#E0101010" />
             <SolidColorBrush x:Key="WelcomeOverlayBrush">#E61F1F1F</SolidColorBrush>
             <!--  Reading pane header blur. XAML fallback; NewThemeService swaps in a weaker CustomBackdropBrush.  -->
             <AcrylicBrush

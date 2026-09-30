@@ -61,6 +61,8 @@
             <Thickness x:Key="ReadingPaneBodyBorderThickness">1</Thickness>
             <x:Double x:Key="ReadingPaneHeaderBackgroundOpacity">1</x:Double>
             <SolidColorBrush x:Key="ReadingPaneHeaderBlurBrush" Color="Transparent" />
+            <Thickness x:Key="PopoutContentPadding">4,32,4,4</Thickness>
+            <SolidColorBrush x:Key="PopoutTitleBarBackground" Color="Transparent" />
         </ResourceDictionary>
         <ResourceDictionary x:Name="Dark">
             <CornerRadius x:Key="WinoMailItemContainerCornerRadius">4</CornerRadius>
@@ -97,6 +99,8 @@
             <Thickness x:Key="ReadingPaneBodyBorderThickness">1</Thickness>
             <x:Double x:Key="ReadingPaneHeaderBackgroundOpacity">1</x:Double>
             <SolidColorBrush x:Key="ReadingPaneHeaderBlurBrush" Color="Transparent" />
+            <Thickness x:Key="PopoutContentPadding">4,32,4,4</Thickness>
+            <SolidColorBrush x:Key="PopoutTitleBarBackground" Color="Transparent" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
