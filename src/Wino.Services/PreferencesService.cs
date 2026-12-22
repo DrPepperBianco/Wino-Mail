@@ -492,6 +492,18 @@ public partial class PreferencesService(IConfigurationService configurationServi
         set => SetPropertyAndSave(nameof(AccountNicknamePosition), value);
     }
 
+    public string PreviewTextFilterPatterns
+    {
+        get => _configurationService.Get(nameof(PreviewTextFilterPatterns), string.Empty);
+        set => SetPropertyAndSave(nameof(PreviewTextFilterPatterns), value);
+    }
+
+    public bool PreviewTextFilterUseRegex
+    {
+        get => _configurationService.Get(nameof(PreviewTextFilterUseRegex), false);
+        set => SetPropertyAndSave(nameof(PreviewTextFilterUseRegex), value);
+    }
+
     public Guid? StartupEntityId
     {
         get => _configurationService.Get<Guid?>(nameof(StartupEntityId), null);

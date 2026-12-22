@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -26,6 +27,42 @@ public partial class MessageListPageViewModel : MailBaseViewModel,
     IRecipient<PreferenceChangedMessage>
 {
     public IPreferencesService PreferencesService { get; }
+
+    // Milliseconds to wait after the last keystroke before validating and applying the filter,
+    // so nothing is re-evaluated while the user is still typing.
+    private const int PreviewFilterApplyDelayMs = 1000;
+    private CancellationTokenSource? _previewFilterApplyCts;
+
+    private string previewFilterPatternsDraft = string.Empty;
+    /// <summary>
+    /// Working copy of the filter patterns bound to the settings text box. Editing it validates
+    /// immediately (cheap) and applies to the saved preference after a short debounce, so no
+    /// explicit "apply" action is needed.
+    /// </summary>
+    public string PreviewFilterPatternsDraft
+    {
+        get => previewFilterPatternsDraft;
+        set
+        {
+            if (!SetProperty(ref previewFilterPatternsDraft, value)) return;
+
+            // Clear the (now possibly stale) warning as soon as the user types; it is
+            // re-evaluated once typing pauses (see the debounce below).
+            PreviewFilterErrorMessage = string.Empty;
+            ScheduleApplyPreviewFilter();
+        }
+    }
+
+    private string previewFilterErrorMessage = string.Empty;
+    /// <summary>
+    /// Human-readable description of any invalid preview-text-filter patterns.
+    /// Empty when all patterns are valid; bound to a warning shown below the input box.
+    /// </summary>
+    public string PreviewFilterErrorMessage
+    {
+        get => previewFilterErrorMessage;
+        private set => SetProperty(ref previewFilterErrorMessage, value);
+    }
     private readonly IThumbnailService _thumbnailService;
     private readonly IAccountService _accountService;
     private readonly List<MailAccount> _scopeAccounts = [];
@@ -797,6 +834,10 @@ public partial class MessageListPageViewModel : MailBaseViewModel,
         base.OnNavigatedTo(mode, parameters);
         _previewActive = true;
 
+        previewFilterPatternsDraft = PreferencesService.PreviewTextFilterPatterns ?? string.Empty;
+        OnPropertyChanged(nameof(PreviewFilterPatternsDraft));
+        RefreshPreviewFilterError();
+
         await LoadScopeAccountsAsync();
         await RefreshPreviewAsync();
     }
@@ -805,6 +846,48 @@ public partial class MessageListPageViewModel : MailBaseViewModel,
     {
         base.OnNavigatedFrom(mode, parameters);
         _previewActive = false;
+
+        // Flush any pending edit that the debounce timer has not applied yet.
+        _previewFilterApplyCts?.Cancel();
+        ApplyPreviewFilterDraft();
+    }
+
+    private async void ScheduleApplyPreviewFilter()
+    {
+        _previewFilterApplyCts?.Cancel();
+        _previewFilterApplyCts?.Dispose();
+
+        var cts = new CancellationTokenSource();
+        _previewFilterApplyCts = cts;
+
+        try
+        {
+            await Task.Delay(PreviewFilterApplyDelayMs, cts.Token);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+
+        if (cts.IsCancellationRequested) return;
+
+        RefreshPreviewFilterError();
+        ApplyPreviewFilterDraft();
+    }
+
+    private void ApplyPreviewFilterDraft()
+    {
+        if (PreferencesService.PreviewTextFilterPatterns == previewFilterPatternsDraft) return;
+
+        PreferencesService.PreviewTextFilterPatterns = previewFilterPatternsDraft;
+    }
+
+    private void RefreshPreviewFilterError()
+    {
+        var errors = PreviewTextFilter.Validate(previewFilterPatternsDraft, PreferencesService.PreviewTextFilterUseRegex);
+        PreviewFilterErrorMessage = errors.Count == 0
+            ? string.Empty
+            : string.Join(Environment.NewLine, errors.Select(error => string.Format(Translator.SettingsPreviewTextFilter_InvalidPattern, error.Line, error.Message)));
     }
 
     protected override void RegisterRecipients()
@@ -823,6 +906,12 @@ public partial class MessageListPageViewModel : MailBaseViewModel,
 
     public void Receive(PreferenceChangedMessage message)
     {
+        // Re-validate the draft when the regex toggle changes. Messages arrive on a background thread.
+        if (message.PropertyName == nameof(IPreferencesService.PreviewTextFilterUseRegex))
+        {
+            _ = ExecuteUIThread(RefreshPreviewFilterError);
+        }
+
         if (message.PropertyName == nameof(IPreferencesService.IsHoverActionsEnabled))
         {
             IsHoverPresentationEditable = SelectedHoverAccount is null && PreferencesService.IsHoverActionsEnabled;
@@ -849,6 +938,8 @@ public partial class MessageListPageViewModel : MailBaseViewModel,
         nameof(IPreferencesService.IsGravatarEnabled) or
         nameof(IPreferencesService.IsFaviconEnabled) or
         nameof(IPreferencesService.IsShowPreviewEnabled) or
+        nameof(IPreferencesService.PreviewTextFilterPatterns) or
+        nameof(IPreferencesService.PreviewTextFilterUseRegex) or
         nameof(IPreferencesService.MailTimeFormatPreference) or
         nameof(IPreferencesService.AccountNicknamePosition) or
         nameof(IPreferencesService.IsThreadingEnabled) or

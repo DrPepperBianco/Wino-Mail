@@ -238,10 +238,10 @@
                             <Grid x:Name="PreviewTextContainer">
                                 <TextBlock
                                     x:Name="PreviewTextblock"
-                                    x:Load="{x:Bind winuiHelpers:XamlHelpers.ShouldDisplayPreview(MailItemInformation.PreviewText), Mode=OneWay}"
+                                    x:Load="{x:Bind winuiHelpers:XamlHelpers.ShouldDisplayFilteredPreview(MailItemInformation.PreviewText), Mode=OneWay}"
                                     MaxLines="1"
                                     Opacity="0.7"
-                                    Text="{x:Bind MailItemInformation.PreviewText, Mode=OneWay}"
+                                    Text="{x:Bind winuiHelpers:XamlHelpers.GetFilteredPreviewText(MailItemInformation.PreviewText), Mode=OneWay}"
                                     TextTrimming="CharacterEllipsis" />
                             </Grid>
 
