@@ -1212,10 +1212,10 @@
 
         <Border
             Grid.Row="3"
-            Margin="0,6,0,0"
+            Margin="{ThemeResource ReadingPaneBodyMargin}"
             Background="{ThemeResource ReadingPaneBackgroundColorBrush}"
-            CornerRadius="{StaticResource ReaderCardCornerRadius}">
-            <Grid CornerRadius="{StaticResource ReaderCardCornerRadius}">
+            CornerRadius="{ThemeResource ReadingPaneBodyCornerRadius}">
+            <Grid CornerRadius="{ThemeResource ReadingPaneBodyCornerRadius}">
 
                 <!--
                     Hosts the mail view, which the page creates in code. The host carries the reader's
@@ -1225,7 +1225,7 @@
                     x:Name="MailRendererHost"
                     ActualThemeChanged="MailRendererHost_ActualThemeChanged"
                     Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
-                    CornerRadius="{StaticResource ReaderCardCornerRadius}"
+                    CornerRadius="{ThemeResource ReadingPaneBodyCornerRadius}"
                     Loaded="MailRendererHost_Loaded"
                     RequestedTheme="{x:Bind GetReaderElementTheme(ViewModel.IsDarkWebviewRenderer), Mode=OneWay}"
                     Unloaded="MailRendererHost_Unloaded">
@@ -1381,7 +1381,7 @@
                     x:Load="{x:Bind ViewModel.IsLoadingMailContent, Mode=OneWay}"
                     AutomationProperties.AccessibilityView="Raw"
                     Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
-                    CornerRadius="{StaticResource ReaderCardCornerRadius}"
+                    CornerRadius="{ThemeResource ReadingPaneBodyCornerRadius}"
                     RowSpacing="12">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -1420,8 +1420,8 @@
                 <Border
                     AutomationProperties.AccessibilityView="Raw"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="{StaticResource ReaderCardCornerRadius}"
+                    BorderThickness="{ThemeResource ReadingPaneBodyBorderThickness}"
+                    CornerRadius="{ThemeResource ReadingPaneBodyCornerRadius}"
                     IsHitTestVisible="False" />
             </Grid>
         </Border>

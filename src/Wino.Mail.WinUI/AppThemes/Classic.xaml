@@ -50,6 +50,10 @@
             <Thickness x:Key="ReadingPaneCardBorderThickness">0</Thickness>
             <CornerRadius x:Key="ReadingPaneCardCornerRadius">0</CornerRadius>
             <Thickness x:Key="ReadingPaneFrameMargin">0</Thickness>
+            <!--  Reading pane body: flush, no gap to the header card, no rounded corners  -->
+            <Thickness x:Key="ReadingPaneBodyMargin">0</Thickness>
+            <CornerRadius x:Key="ReadingPaneBodyCornerRadius">0</CornerRadius>
+            <Thickness x:Key="ReadingPaneBodyBorderThickness">0</Thickness>
             <!--  Mail item: square corners, no gaps, thin separator line at the bottom  -->
             <CornerRadius x:Key="WinoMailItemContainerCornerRadius">0</CornerRadius>
             <Thickness x:Key="WinoMailItemContainerMargin">0</Thickness>
@@ -92,6 +96,10 @@
             <Thickness x:Key="ReadingPaneCardBorderThickness">0</Thickness>
             <CornerRadius x:Key="ReadingPaneCardCornerRadius">0</CornerRadius>
             <Thickness x:Key="ReadingPaneFrameMargin">0</Thickness>
+            <!--  Reading pane body: flush, no gap to the header card, no rounded corners  -->
+            <Thickness x:Key="ReadingPaneBodyMargin">0</Thickness>
+            <CornerRadius x:Key="ReadingPaneBodyCornerRadius">0</CornerRadius>
+            <Thickness x:Key="ReadingPaneBodyBorderThickness">0</Thickness>
             <!--  Mail item: square corners, no gaps, thin separator line at the bottom  -->
             <CornerRadius x:Key="WinoMailItemContainerCornerRadius">0</CornerRadius>
             <Thickness x:Key="WinoMailItemContainerMargin">0</Thickness>
