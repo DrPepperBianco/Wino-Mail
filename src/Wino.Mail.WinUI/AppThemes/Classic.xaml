@@ -70,6 +70,8 @@
             <CornerRadius x:Key="ReadingPaneCardCornerRadius">0</CornerRadius>
             <Thickness x:Key="ReadingPaneFrameMargin">0</Thickness>
             <!--  Reading pane body: flush, no gap to the header card, no rounded corners  -->
+            <!--  Composer: gap between the header card and the editor  -->
+            <x:Double x:Key="ReadingPaneRowSpacing">0</x:Double>
             <Thickness x:Key="ReadingPaneBodyMargin">0</Thickness>
             <CornerRadius x:Key="ReadingPaneBodyCornerRadius">0</CornerRadius>
             <Thickness x:Key="ReadingPaneBodyBorderThickness">0</Thickness>
@@ -136,6 +138,8 @@
             <CornerRadius x:Key="ReadingPaneCardCornerRadius">0</CornerRadius>
             <Thickness x:Key="ReadingPaneFrameMargin">0</Thickness>
             <!--  Reading pane body: flush, no gap to the header card, no rounded corners  -->
+            <!--  Composer: gap between the header card and the editor  -->
+            <x:Double x:Key="ReadingPaneRowSpacing">0</x:Double>
             <Thickness x:Key="ReadingPaneBodyMargin">0</Thickness>
             <CornerRadius x:Key="ReadingPaneBodyCornerRadius">0</CornerRadius>
             <Thickness x:Key="ReadingPaneBodyBorderThickness">0</Thickness>

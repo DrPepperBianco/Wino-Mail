@@ -54,6 +54,8 @@
             <Thickness x:Key="ReadingPaneCardBorderThickness">1</Thickness>
             <CornerRadius x:Key="ReadingPaneCardCornerRadius">8</CornerRadius>
             <Thickness x:Key="ReadingPaneFrameMargin">0,2,0,0</Thickness>
+            <!--  Composer: gap between the header card and the editor  -->
+            <x:Double x:Key="ReadingPaneRowSpacing">7</x:Double>
             <Thickness x:Key="ReadingPaneBodyMargin">0,6,0,0</Thickness>
             <CornerRadius x:Key="ReadingPaneBodyCornerRadius">8</CornerRadius>
             <Thickness x:Key="ReadingPaneBodyBorderThickness">1</Thickness>
@@ -88,6 +90,8 @@
             <Thickness x:Key="ReadingPaneCardBorderThickness">1</Thickness>
             <CornerRadius x:Key="ReadingPaneCardCornerRadius">8</CornerRadius>
             <Thickness x:Key="ReadingPaneFrameMargin">0,2,0,0</Thickness>
+            <!--  Composer: gap between the header card and the editor  -->
+            <x:Double x:Key="ReadingPaneRowSpacing">7</x:Double>
             <Thickness x:Key="ReadingPaneBodyMargin">0,6,0,0</Thickness>
             <CornerRadius x:Key="ReadingPaneBodyCornerRadius">8</CornerRadius>
             <Thickness x:Key="ReadingPaneBodyBorderThickness">1</Thickness>
