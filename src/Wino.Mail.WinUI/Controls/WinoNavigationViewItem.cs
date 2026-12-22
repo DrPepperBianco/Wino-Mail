@@ -25,6 +25,7 @@ public partial class WinoNavigationViewItem : NavigationViewItem
     private static partial uint GetDoubleClickTime();
 
     private bool _wasSelectedBeforeClick;
+    private bool _pressedOnChevron;
     private bool _suppressExpandCallback;
     private long _lastToggleTimestamp;
     private IPreferencesService? _preferencesService;
@@ -32,8 +33,32 @@ public partial class WinoNavigationViewItem : NavigationViewItem
     public WinoNavigationViewItem()
     {
         WatchForAbandonment(this);
-        PointerPressed += (_, _) => _wasSelectedBeforeClick = IsSelected;
+        // The expand chevron handles the press itself, so handled presses are observed too.
+        AddHandler(PointerPressedEvent, new PointerEventHandler(ExpandPointerPressed), true);
         RegisterPropertyChangedCallback(IsExpandedProperty, OnIsExpandedChanged);
+    }
+
+    private const string ExpandChevronName = "ExpandCollapseChevron";
+
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(NavigationViewItem))]
+    private void ExpandPointerPressed(object sender, PointerRoutedEventArgs e)
+    {
+        _wasSelectedBeforeClick = IsSelected;
+        _pressedOnChevron = false;
+
+        // Walk up to this row only; a press on a child row is that row's business.
+        for (var element = e.OriginalSource as DependencyObject; element != null && !ReferenceEquals(element, this); element = VisualTreeHelper.GetParent(element))
+        {
+            if (element is NavigationViewItem)
+                return;
+
+            if (element is FrameworkElement { Name: ExpandChevronName })
+            {
+                _pressedOnChevron = true;
+                return;
+            }
+        }
     }
 
     private IPreferencesService PreferencesService
@@ -46,6 +71,13 @@ public partial class WinoNavigationViewItem : NavigationViewItem
 
         // Only intervene when "expand on click" is disabled.
         if (PreferencesService.ExpandFolderTreeOnClick) return;
+
+        // The chevron is the explicit expand control: always let it toggle.
+        if (_pressedOnChevron)
+        {
+            _pressedOnChevron = false;
+            return;
+        }
 
         // Only real, navigable folders should suppress click-to-expand. Pure containers — the
         // "More" overflow folder, Settings groups/sections, accounts — have no page to open, so
