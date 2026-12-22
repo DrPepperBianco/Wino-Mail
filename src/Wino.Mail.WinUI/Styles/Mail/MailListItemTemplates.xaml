@@ -799,7 +799,7 @@
                     MaxLines="1"
                     Opacity="0.7"
                     Style="{StaticResource CaptionTextBlockStyle}"
-                    Text="{x:Bind PreviewText, Mode=OneWay}"
+                    Text="{x:Bind winuiHelpers:XamlHelpers.GetFilteredPreviewText(PreviewText), Mode=OneWay}"
                     TextTrimming="CharacterEllipsis"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.GetMailItemPreviewTextVisibility(PreviewText), Mode=OneWay}" />
                 <ItemsControl
@@ -1047,7 +1047,7 @@
                     Margin="0,2,0,0"
                     MaxLines="1"
                     Opacity="0.7"
-                    Text="{x:Bind PreviewText, Mode=OneWay}"
+                    Text="{x:Bind winuiHelpers:XamlHelpers.GetFilteredPreviewText(PreviewText), Mode=OneWay}"
                     TextTrimming="CharacterEllipsis"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.GetMailItemPreviewTextVisibility(PreviewText), Mode=OneWay}" />
                 <ItemsControl

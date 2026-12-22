@@ -34,6 +34,7 @@ public static class ServicesContainerSetup
         services.AddSingleton<IUIMessageSender, MessengerUIMessageSender>();
         services.AddSingleton<ITranslationService, TranslationService>();
         services.AddSingleton<IMailContentProjector, MailContentProjector>();
+        services.AddSingleton<IPreviewTextFilterService, PreviewTextFilterService>();
         services.AddSingleton<IDatabaseService, DatabaseService>();
         services.AddSingleton<IMainDatabaseMailReader, MainDatabaseMailReader>();
 

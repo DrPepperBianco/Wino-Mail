@@ -704,12 +704,21 @@ public static class XamlHelpers
             PreferencesService?.IsMailListGroupHeadersEnabled ?? true,
             CurrentMailTimeFormatPreference);
 
+    private static IPreviewTextFilterService? PreviewTextFilterService => WinoApplication.Current.Services.GetService<IPreviewTextFilterService>();
+
+    /// <summary>The preview without the snippets the user filters out (Settings, Message list, Preview text filter).</summary>
+    public static string GetFilteredPreviewText(string text)
+        => PreviewTextFilterService?.Apply(text) ?? text;
+
+    public static bool ShouldDisplayFilteredPreview(string text) => ShouldDisplayPreview(GetFilteredPreviewText(text));
+
     public static Visibility GetMailItemPreviewTextVisibility(string text)
-        => (PreferencesService?.IsShowPreviewEnabled ?? true) && ShouldDisplayPreview(text) ? Visibility.Visible : Visibility.Collapsed;
+        => (PreferencesService?.IsShowPreviewEnabled ?? true) && ShouldDisplayPreview(GetFilteredPreviewText(text)) ? Visibility.Visible : Visibility.Collapsed;
 
     /// <summary>The preview a single-line row shows after the subject, on one line; empty when previews are off.</summary>
     public static string GetSingleLineMailPreviewText(string text)
     {
+        text = GetFilteredPreviewText(text);
         if (!(PreferencesService?.IsShowPreviewEnabled ?? true) || !ShouldDisplayPreview(text)) return string.Empty;
 
         return "  " + string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
